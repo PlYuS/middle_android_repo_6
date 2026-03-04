@@ -12,8 +12,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.rememberNavController
 import ru.yandexpraktikum.notekeeper.presentation.navigation.NoteKeeperNavHost
 import ru.yandexpraktikum.core_ui.presentation.theme.NoteKeeperTheme
+import ru.yandexpraktikum.notekeeper.di.ApplicationComponent
 
 class MainActivity : ComponentActivity() {
+    private lateinit var applicationComponent: ApplicationComponent
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -24,9 +27,9 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     val navController = rememberNavController()
-                    val container = (LocalContext.current.applicationContext as NoteKeeperApp).container
+                    applicationComponent = (LocalContext.current.applicationContext as NoteKeeperApp).applicationComponent
                     NoteKeeperNavHost(
-                        appContainer = container,
+                        applicationComponent = applicationComponent,
                         navController = navController
                     )
                 }
